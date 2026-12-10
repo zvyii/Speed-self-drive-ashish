@@ -373,40 +373,53 @@ fill();reveal();
  if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register(B+'sw.js').catch(()=>{}));
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  const ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
- const isSafari=isIOS&&!/crios|fxios|edgios|opios/i.test(ua);
+ const isSafari=isIOS&&!/crios|fxios|edgios|opios/i.test(ua),isAndroid=/android/i.test(ua);
  let deferred=null;
- const SNOOZE_KEY='speed_pwa_snooze', snoozed=()=>Date.now()<store.get(SNOOZE_KEY,0);
+ const SNOOZE_KEY='speed_app_popup', snoozed=()=>Date.now()<store.get(SNOOZE_KEY,0);
  const ICON=`${B}icons/icon-192.png`;
  const shareIc='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
- function sheet(mode){
-  let el=$('#pwaSheet');if(el)el.remove();
-  const body=mode==='ios'
-   ?`<ol class="pwaSteps"><li>Tap the <b>Share</b> button ${shareIc} at the bottom of Safari</li><li>Scroll and tap <b>Add to Home Screen</b> ➕</li><li>Tap <b>Add</b> — the Speed app icon appears on your phone</li></ol>`
-   :mode==='manual'
-   ?`<p class="pwaTxt">Open the browser menu <b>⋮</b> and tap <b>Install app</b> or <b>Add to Home screen</b>.${isIOS&&!isSafari?' On iPhone, open this site in <b>Safari</b> first.':''}</p>`
-   :`<ul class="pwaPts"><li>⚡ Opens in one tap, full screen</li><li>🚗 Book cars &amp; see your bookings fast</li><li>📶 Works even on slow internet</li></ul>`;
-  document.body.insertAdjacentHTML('beforeend',`<div id="pwaSheet" class="pwa" role="dialog" aria-modal="false" aria-labelledby="pwaT">
-   <button class="pwaX" aria-label="Close">×</button>
-   <div class="pwaHead"><img src="${ICON}" alt="" width="56" height="56"><div><b id="pwaT">Install Speed Car Rental app</b><small>Free · No Play Store needed · Very small size</small></div></div>
-   ${body}
-   <div class="pwaBtns">${mode==='prompt'?'<button class="btn bo" data-pwa-go>📲 Install app</button>':''}<button class="btn bl" data-pwa-later>${mode==='prompt'?'Not now':'Got it'}</button></div></div>`);
-  el=$('#pwaSheet');requestAnimationFrame(()=>el.classList.add('on'));
-  const close=snooze=>{el.classList.remove('on');setTimeout(()=>el.remove(),350);if(snooze)store.set(SNOOZE_KEY,Date.now()+3*864e5)};
-  el.querySelector('.pwaX').onclick=()=>close(true);
-  el.querySelector('[data-pwa-later]').onclick=()=>close(true);
-  const go=el.querySelector('[data-pwa-go]');
-  if(go)go.onclick=async()=>{if(!deferred)return close(false);deferred.prompt();const r=await deferred.userChoice.catch(()=>({}));deferred=null;close(r.outcome!=='accepted')};
+ const steps=()=>isIOS
+  ?(isSafari?`<ol class="apSteps"><li>Tap the <b>Share</b> button ${shareIc} at the bottom of Safari</li><li>Scroll down and tap <b>Add to Home Screen</b> ➕</li><li>Tap <b>Add</b> — the Speed Cars app is now on your phone</li></ol>`
+    :`<ol class="apSteps"><li>Copy this page link and open it in <b>Safari</b></li><li>Tap <b>Share</b> ${shareIc} → <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li></ol>`)
+  :`<ol class="apSteps"><li>Tap the browser menu <b>⋮</b> (top right)</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b></li><li>Tap <b>Install</b> — the Speed Cars app is now on your ${isAndroid?'phone':'computer'}</li></ol>`;
+ function close(snoozeDays){const el=$('#appPop');if(!el)return;el.classList.remove('on');document.body.classList.remove('apOpen');setTimeout(()=>el.remove(),300);if(snoozeDays)store.set(SNOOZE_KEY,Date.now()+snoozeDays*864e5)}
+ function popup(view){
+  let el=$('#appPop');if(el)el.remove();
+  const main=`<ul class="apPts"><li><span>⚡</span>Book a car in seconds</li><li><span>🚗</span>See all 48 cars &amp; plans</li><li><span>📋</span>Your bookings in one place</li><li><span>📶</span>Works on slow internet</li></ul>
+   <button class="btn bo apGo" data-ap-go>📲 Download App — Free</button><button class="apLater" data-ap-later>Maybe later</button>`;
+  const how=`<h4 class="apHow">Install in 3 easy steps</h4>${steps()}<button class="btn bo apGo" data-ap-later>Got it</button>`;
+  document.body.insertAdjacentHTML('beforeend',`<div id="appPop" class="ap" role="dialog" aria-modal="true" aria-labelledby="apT"><div class="apBg" data-ap-later></div>
+   <div class="apCard"><button class="apX" aria-label="Close" data-ap-later>×</button>
+    <div class="apTop"><img src="${ICON}" alt="Speed Cars app" width="84" height="84"><b id="apT">Download the Speed Cars App</b><small>Free · No Play Store needed · Less than 1 MB</small><div class="apStars">★★★★★ <span>5.0 rated on Google</span></div></div>
+    <div class="apBody">${view==='how'?how:main}</div></div></div>`);
+  el=$('#appPop');document.body.classList.add('apOpen');requestAnimationFrame(()=>el.classList.add('on'));
+  el.querySelectorAll('[data-ap-later]').forEach(b=>b.onclick=()=>close(1));
+  const go=el.querySelector('[data-ap-go]');
+  if(go)go.onclick=async()=>{
+   if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>({}));deferred=null;if(r.outcome==='accepted')close(3650);else close(1);return}
+   popup('how')};
+  setTimeout(()=>{const f=el.querySelector('.apGo');if(f)f.focus()},350);
  }
- /* Android / Chrome / Edge / Samsung: browser tells us the app can be installed */
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$$('.instLink').forEach(a=>a.classList.add('show'));
-  if(!standalone&&!snoozed())setTimeout(()=>{if(deferred&&!$('#pwaSheet'))sheet('prompt')},3500)});
- addEventListener('appinstalled',()=>{deferred=null;const s=$('#pwaSheet');if(s)s.remove();$$('.instLink').forEach(a=>a.classList.remove('show'));toast('App installed! Find "Speed Cars" on your home screen 🎉');store.set(SNOOZE_KEY,Date.now()+3650*864e5)});
- /* iPhone / iPad Safari: no automatic prompt, so show the 3 easy steps */
- if(isIOS&&!standalone){$$('.instLink').forEach(a=>a.classList.add('show'));if(isSafari&&!snoozed())setTimeout(()=>{if(!$('#pwaSheet'))sheet('ios')},4500)}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#appPop'))close(1)});
+ /* Chrome / Edge / Samsung Internet give a one-tap install prompt (needs HTTPS) */
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+ addEventListener('appinstalled',()=>{deferred=null;close(3650);const bar=$('#appBar');if(bar)bar.remove();store.set(SNOOZE_KEY,Date.now()+3650*864e5);toast('App installed! Find "Speed Cars" on your home screen 🎉')});
+ /* show the popup on screen by itself: once a day, until the app is installed */
  if(standalone)$$('.instLink').forEach(a=>a.remove());
- /* "Install app" links in menu and footer */
+ else if(!snoozed()&&PAGE!=='booking'){
+  /* SEO-safe (Google "intrusive interstitials" rule): the first page a visitor lands on (e.g. from Google)
+     only gets a small banner that does not cover the content. The big popup comes from the 2nd page they open. */
+  let pv=0;try{pv=+(sessionStorage.getItem('speed_pv')||0)+1;sessionStorage.setItem('speed_pv',pv)}catch(e){pv=2}
+  if(pv>=2)setTimeout(()=>{if(!$('#appPop')&&!$('#drawer.on'))popup('main')},2500);
+  else setTimeout(()=>{if($('#appBar')||$('#appPop'))return;
+   document.body.insertAdjacentHTML('beforeend',`<div id="appBar" class="abar" role="region" aria-label="Get our app"><img src="${ICON}" alt="" width="40" height="40"><div><b>Speed Cars App</b><small>Free · book in seconds</small></div><button class="btn bo" data-install>Download</button><button class="abX" aria-label="Close">×</button></div>`);
+   const bar=$('#appBar');requestAnimationFrame(()=>bar.classList.add('on'));
+   bar.querySelector('.abX').onclick=()=>{bar.remove();store.set(SNOOZE_KEY,Date.now()+864e5)};
+  },2500);
+ }
+ /* "Download App" links in the menu, header and footer */
  document.addEventListener('click',e=>{const a=e.target.closest('[data-install]');if(!a)return;e.preventDefault();
   const d=$('#drawer');if(d&&d.classList.contains('on')){d.classList.remove('on');document.body.style.overflow=''}
-  sheet(deferred?'prompt':isSafari?'ios':'manual')});
+  const bar=$('#appBar');if(bar)bar.remove();popup('main')});
 })();
 }

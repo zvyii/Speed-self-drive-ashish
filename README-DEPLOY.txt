@@ -4,7 +4,7 @@ Design & Developed by www.zvyii.com
 
 1) SET YOUR DOMAIN (important for SEO)
    All pages, sitemap.xml and robots.txt use this address:
-       https://www.speedcarrentaljaipur.com
+       https://www.speedselfdrivecarrental.in
    If your domain is different, open the folder in VS Code and use
    Find & Replace in all files (Ctrl+Shift+H) to put in your domain.
 

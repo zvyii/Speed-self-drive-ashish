@@ -485,3 +485,38 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 .pcard:has(input:focus-visible){outline:3px solid var(--orange)}
 #cToWrap[hidden]{display:none}
 .pth{margin:16px 0 6px;font-size:15px}
+/* ---------- "Download App" popup (shows by itself, centred, dark background) ---------- */
+.ap{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .3s}
+.ap.on{opacity:1}
+.apBg{position:absolute;inset:0;background:#06102bcc;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.apCard{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 30px 80px #0008;transform:translateY(40px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.ap.on .apCard{transform:none}
+.apX{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:#ffffff26;color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.apTop{display:grid;justify-items:center;text-align:center;gap:6px;padding:28px 22px 22px;background:linear-gradient(160deg,#0a1a4a,#1e6bff);color:#fff;border-radius:26px 26px 0 0}
+.apTop img{width:84px;height:84px;border-radius:22px;background:#fff;box-shadow:0 10px 26px #0006;margin-bottom:6px}
+.apTop b{font-size:22px;line-height:1.2}
+.apTop small{opacity:.85;font-size:13px}
+.apStars{color:#ffc93c;font-size:15px;letter-spacing:1px}
+.apStars span{color:#fff;opacity:.85;font-size:12.5px;letter-spacing:0;margin-left:4px}
+.apBody{padding:20px 22px 22px;display:grid;gap:12px}
+.apPts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.apPts li{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:10px;font-size:13.5px;font-weight:600;line-height:1.3}
+.apPts span{font-size:18px}
+.apGo{width:100%;min-height:54px;font-size:17px;display:inline-flex!important;justify-content:center}
+.apLater{border:0;background:none;color:var(--mute);font-weight:600;font-size:14px;padding:6px;cursor:pointer}
+.apHow{margin:0;font-size:17px}
+.apSteps{margin:0;padding-left:22px;display:grid;gap:10px;font-size:15px;line-height:1.5}
+.apSteps svg{vertical-align:-3px;color:var(--blue2)}
+body.apOpen{overflow:hidden}
+.appIc{color:var(--blue2)}
+@media(max-width:380px){.apPts{grid-template-columns:1fr}}
+/* small app banner on the landing page (does not cover content — SEO safe) */
+.abar{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 10px;box-shadow:0 10px 30px #0b3d9133;transform:translateY(20px);opacity:0;transition:transform .3s,opacity .3s}
+.abar.on{transform:none;opacity:1}
+.abar img{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);flex:none}
+.abar div{flex:1;min-width:0;line-height:1.2}
+.abar b{display:block;font-size:14.5px}
+.abar small{color:var(--mute);font-size:12px}
+.abar .btn{min-height:40px;padding:0 16px;font-size:14px;display:inline-flex!important;margin:0}
+.abX{border:0;background:none;font-size:22px;color:var(--mute);width:30px;height:30px;cursor:pointer;flex:none}
+@media(min-width:1021px){.abar{bottom:24px}}

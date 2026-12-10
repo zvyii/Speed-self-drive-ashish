@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /saved.html
 
-Sitemap: https://www.speedcarrentaljaipur.com/sitemap.xml
+Sitemap: https://www.speedselfdrivecarrental.in/sitemap.xml
