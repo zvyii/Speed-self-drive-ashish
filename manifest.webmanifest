@@ -1,0 +1,27 @@
+{
+  "id": "./?app=speed-car-rental",
+  "name": "Speed Self Drive Car Rental Jaipur",
+  "short_name": "Speed Cars",
+  "description": "Book self-drive and chauffeur cars in Jaipur. 50+ cars, Airport T2 pick-up, 24/7 support.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0a1a4a",
+  "categories": ["travel", "navigation", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Book a car", "short_name": "Book", "url": "./booking.html?source=pwa", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "All cars", "short_name": "Cars", "url": "./cars.html?source=pwa", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "My bookings", "short_name": "Bookings", "url": "./saved.html?source=pwa", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
