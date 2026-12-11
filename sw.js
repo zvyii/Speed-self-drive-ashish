@@ -1,7 +1,7 @@
 /* Speed Car Rental — service worker (offline support + installable app)
    Design & Developed by www.zvyii.com
    After changing any file, raise VERSION so phones pick up the new files. */
-const VERSION = 'speed-v1.3.1';
+const VERSION = 'speed-v1.3.2';
 const CORE = `${VERSION}-core`, PAGES = `${VERSION}-pages`, IMG = `${VERSION}-img`, API = `${VERSION}-api`;
 const PRECACHE = [
   './', 'index.html', 'cars.html', 'booking.html', 'saved.html', 'contact.html', 'destinations.html', 'services.html',
