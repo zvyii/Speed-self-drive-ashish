@@ -3,7 +3,7 @@
    PICTURE: cars rolling past a pink Hawa Mahal skyline at dusk.
    COLOUR and TYPE: logo royal blue + speed orange + Jaipur pink/gold; Outfit 800 titles, Outfit text.
    LAYOUT: blue page heroes, white content bands, big footer; tab bar and drawer on phones. */
-:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#0d1a35;--mute:#56627d;--line:#e3e8f1;--blue:#0b3d91;--blue2:#1a5fd6;--orange:#1e6bff;--gold:#2563eb;--pink:#00a3e0;--imgbg:#ffffff;--soft:#f3f6fc;--tint:#f6f8fc}
+:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#0a1830;--mute:#55617a;--line:#e2e7f0;--blue:#0c3487;--blue2:#0d5fe6;--orange:#1b7bff;--gold:#2f6fe0;--pink:#00b2f0;--imgbg:#ffffff;--soft:#f2f6fc;--tint:#f5f8fc}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;animation:pgIn .45s ease-out}
